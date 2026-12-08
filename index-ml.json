@@ -1,0 +1,47 @@
+{
+  "format": "qgis-semantic-search-index-v1",
+  "generated_at": "20261208T135542Z",
+  "model": {
+    "url": "https://raw.githubusercontent.com/SylvainSouche/qgis-semantic-plugin-search/embeddings/EmbeddingModel-ml.31012f2e1fb2.npz",
+    "sha256": "31012f2e1fb21a740c8890570db8869a833630a19e4cc0c0563ce7730afd0229",
+    "bytes": 19811311,
+    "model_id": "static-similarity-mrl-multilingual-v1-256",
+    "dim": 256,
+    "format": "static-token-embeddings-v1",
+    "tokenizer": "bert-wordpiece-uncased",
+    "license": "Apache-2.0 (sentence-transformers/static-similarity-mrl-multilingual-v1); commercial use allowed",
+    "source_model": "sentence-transformers/static-similarity-mrl-multilingual-v1"
+  },
+  "universes": {
+    "3": {
+      "url": "https://raw.githubusercontent.com/SylvainSouche/qgis-semantic-plugin-search/embeddings/Embeddings-ml-3.7d04bed69d04.sqlite",
+      "sha256": "7d04bed69d04f7e88bc529e342738a45525a7b1b1ab8388a46673631e39b474c",
+      "bytes": 13352960,
+      "build_stamp": "20261207T135131Z",
+      "plugin_count": 4177
+    },
+    "4": {
+      "url": "https://raw.githubusercontent.com/SylvainSouche/qgis-semantic-plugin-search/embeddings/Embeddings-ml-4.d610954e5cdb.sqlite",
+      "sha256": "d610954e5cdb94064ce39e56af51aa8f0b87ce593ac703a59b8ef40da3625c84",
+      "bytes": 6402048,
+      "build_stamp": "20261208T135525Z",
+      "plugin_count": 1872
+    }
+  },
+  "universes_q8": {
+    "3": {
+      "url": "https://raw.githubusercontent.com/SylvainSouche/qgis-semantic-plugin-search/embeddings/Embeddings-ml-3-q8.4ed3fc278b68.sqlite",
+      "sha256": "4ed3fc278b6845a10e3d0a09554ad68295993f37d81b59295602a3683cb87980",
+      "bytes": 7606272,
+      "build_stamp": "20261207T135131Z",
+      "plugin_count": 4177
+    },
+    "4": {
+      "url": "https://raw.githubusercontent.com/SylvainSouche/qgis-semantic-plugin-search/embeddings/Embeddings-ml-4-q8.535a5e30d891.sqlite",
+      "sha256": "535a5e30d8913d642db62767e9370d883af979704ad70b1f3470a3e917b633cc",
+      "bytes": 3858432,
+      "build_stamp": "20261208T135525Z",
+      "plugin_count": 1872
+    }
+  }
+}

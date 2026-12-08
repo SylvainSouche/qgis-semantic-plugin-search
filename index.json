@@ -1,0 +1,47 @@
+{
+  "format": "qgis-semantic-search-index-v1",
+  "generated_at": "20261208T135525Z",
+  "model": {
+    "url": "https://raw.githubusercontent.com/SylvainSouche/qgis-semantic-plugin-search/embeddings/EmbeddingModel.4f5f1043f084.npz",
+    "sha256": "4f5f1043f084e1266598fa95f2286fafdb880f18984c58de9f0d25ee9255d805",
+    "bytes": 17246212,
+    "model_id": "static-potion-base-8M",
+    "dim": 256,
+    "format": "static-token-embeddings-v1",
+    "tokenizer": "bert-wordpiece-uncased",
+    "license": "MIT (potion-base-8M), distilled from all-MiniLM-L6-v2 (Apache-2.0); commercial use allowed",
+    "source_model": "minishlab/potion-base-8M"
+  },
+  "universes": {
+    "3": {
+      "url": "https://raw.githubusercontent.com/SylvainSouche/qgis-semantic-plugin-search/embeddings/Embeddings-3.01752ae2bc14.sqlite",
+      "sha256": "01752ae2bc1424b907b6d7ebdcf41f55bc78fc78e800f6b49aabf368fa2384d7",
+      "bytes": 13352960,
+      "build_stamp": "20261207T135051Z",
+      "plugin_count": 4177
+    },
+    "4": {
+      "url": "https://raw.githubusercontent.com/SylvainSouche/qgis-semantic-plugin-search/embeddings/Embeddings-4.71a283c12979.sqlite",
+      "sha256": "71a283c129799f11735022574ded51ff7e2eab597b47079a1dc49346fae17a3c",
+      "bytes": 6402048,
+      "build_stamp": "20261208T135507Z",
+      "plugin_count": 1872
+    }
+  },
+  "universes_q8": {
+    "3": {
+      "url": "https://raw.githubusercontent.com/SylvainSouche/qgis-semantic-plugin-search/embeddings/Embeddings-3-q8.3b20399f6093.sqlite",
+      "sha256": "3b20399f60932f913e5be8929a64b59691f061c69da7fe16ef47ffb1d85cb81f",
+      "bytes": 7606272,
+      "build_stamp": "20261207T135051Z",
+      "plugin_count": 4177
+    },
+    "4": {
+      "url": "https://raw.githubusercontent.com/SylvainSouche/qgis-semantic-plugin-search/embeddings/Embeddings-4-q8.80f5e9b6487d.sqlite",
+      "sha256": "80f5e9b6487def584da3bc63c269ca3e23f42b7e230b1dcfe875b5cc79918e2a",
+      "bytes": 3858432,
+      "build_stamp": "20261208T135507Z",
+      "plugin_count": 1872
+    }
+  }
+}
