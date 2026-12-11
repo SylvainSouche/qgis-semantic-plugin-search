@@ -75,6 +75,22 @@ def parseIndexDocument(document: bytes | dict) -> RemoteIndex:
     )
 
 
+def httpsOnly(transport):  # noqa: ANN001, ANN201
+    """Wrap a transport so it refuses anything but https:// URLs.
+
+    The index, the model and the databases are always served over HTTPS;
+    a plain http:// URL there, from a changed setting or a tampered index,
+    is refused rather than fetched without TLS.
+    """
+
+    def fetch(url: str, *args, **kwargs) -> bytes:  # noqa: ANN002, ANN003
+        if not url.lower().startswith("https://"):
+            raise TransportError(f"refusing a non HTTPS data URL: {url}")
+        return transport(url, *args, **kwargs)
+
+    return fetch
+
+
 class HttpAssetGateway(AssetGateway):
     """Concrete index fetching gateway; the index URL comes from settings."""
 
@@ -106,13 +122,16 @@ class _VerifiedDownloader:
                 f"download too large for {remoteFile.url}:"
                 f" {len(payload)} > {self.maxBytes}"
             )
-        if remoteFile.sha256:
-            digest = hashlib.sha256(payload).hexdigest()
-            if digest != remoteFile.sha256:
-                raise ChecksumMismatch(
-                    f"checksum mismatch for {remoteFile.url}:"
-                    f" {digest} != {remoteFile.sha256}"
-                )
+        # The checksum is required: a file the index does not vouch for is
+        # never written to the cache.
+        if not remoteFile.sha256:
+            raise ChecksumMismatch(f"no published checksum for {remoteFile.url}")
+        digest = hashlib.sha256(payload).hexdigest()
+        if digest != remoteFile.sha256.lower():
+            raise ChecksumMismatch(
+                f"checksum mismatch for {remoteFile.url}:"
+                f" {digest} != {remoteFile.sha256}"
+            )
         if remoteFile.bytes and len(payload) != remoteFile.bytes:
             raise ChecksumMismatch(
                 f"size mismatch for {remoteFile.url}:"
