@@ -6,7 +6,12 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from SemanticPluginSearch.Data.AssetGateways import RemoteFile, TransportError
+from SemanticPluginSearch.Data.AssetGateways import (
+    ChecksumMismatch,
+    RemoteFile,
+    TransportError,
+    httpsOnly,
+)
 from SemanticPluginSearch.Data.AssetGateways import _VerifiedDownloader
 from SemanticPluginSearch.Data.DeferredEmbeddingEngine import DeferredEmbeddingEngine
 from SemanticPluginSearch.Data.StaticModelLoader import NpzStaticModel
@@ -63,9 +68,26 @@ def test_verified_downloader_enforces_a_size_cap(tmp_path):
     downloader = _VerifiedDownloader(
         transport=lambda url, maxBytes=None: b"x" * 60, maxBytes=50
     )
-    remote = RemoteFile(url="https://x.test/big.npz", sha256="", bytes=0)
+    remote = RemoteFile(url="https://x.test/big.npz", sha256="0" * 64, bytes=0)
     with pytest.raises(TransportError, match="too large"):
         downloader.downloadVerified(remote, tmp_path / "out.npz")
+
+
+def test_a_file_without_a_published_checksum_is_refused(tmp_path):
+    downloader = _VerifiedDownloader(transport=lambda url, maxBytes=None: b"data")
+    remote = RemoteFile(url="https://x.test/model.npz", sha256="", bytes=0)
+    with pytest.raises(ChecksumMismatch, match="no published checksum"):
+        downloader.downloadVerified(remote, tmp_path / "out.npz")
+    assert not (tmp_path / "out.npz").exists()
+
+
+def test_data_urls_must_use_https():
+    fetched = []
+    transport = httpsOnly(lambda url, maxBytes=None: fetched.append(url) or b"ok")
+    assert transport("https://raw.githubusercontent.com/x/index-ml.json") == b"ok"
+    with pytest.raises(TransportError, match="non HTTPS"):
+        transport("http://raw.githubusercontent.com/x/index-ml.json")
+    assert fetched == ["https://raw.githubusercontent.com/x/index-ml.json"]
 
 
 def test_stamp_comparison_prefers_parsed_timestamps():

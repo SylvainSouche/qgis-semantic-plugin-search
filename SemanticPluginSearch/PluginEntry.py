@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from qgis.core import Qgis, QgsMessageLog
 from qgis.PyQt.QtCore import QObject
 from qgis.PyQt.QtWidgets import QAction
 
@@ -21,7 +22,12 @@ from .Controllers.AssetsController import AssetsController
 from .Controllers.DetailsController import DetailsController
 from .Controllers.IconController import IconController
 from .Controllers.SearchController import SearchController
-from .Data.AssetGateways import HttpAssetGateway, HttpIconGateway, HttpReadmeGateway
+from .Data.AssetGateways import (
+    HttpAssetGateway,
+    HttpIconGateway,
+    HttpReadmeGateway,
+    httpsOnly,
+)
 from .QgisBridge.NetworkTransport import qgisFetchUrl
 from .Data.DeferredEmbeddingEngine import DeferredEmbeddingEngine
 from .Domain.SearchEngine import SearchService
@@ -32,6 +38,7 @@ from .QgisBridge import (
     QgisVersionProvider,
     QtJobRunner,
     configuredIndexUrl,
+    defaultIndexUrl,
 )
 
 
@@ -109,7 +116,16 @@ class SemanticPluginSearchPlugin:
         versionProvider = QgisVersionProvider()
         runner = QtJobRunner()
         self.runner = runner
-        gateway = HttpAssetGateway(indexUrl=configuredIndexUrl(), transport=qgisFetchUrl)
+        indexUrl = configuredIndexUrl()
+        if indexUrl != defaultIndexUrl():
+            # A data source other than the project's is legitimate (mirrors,
+            # tests) but must never be silent.
+            QgsMessageLog.logMessage(
+                f"Embeddings index read from a non default URL: {indexUrl}",
+                "Semantic Plugin Search",
+                Qgis.MessageLevel.Warning,
+            )
+        gateway = HttpAssetGateway(indexUrl=indexUrl, transport=httpsOnly(qgisFetchUrl))
         readmeGateway = HttpReadmeGateway(transport=qgisFetchUrl)
         actionsGateway = PluginInstallerGateway(self.iface, reporter)
         engine = DeferredEmbeddingEngine(paths)
